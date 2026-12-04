@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Freshbazar — Fresh Organic Produce &amp; Shop Flow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+
+  <!-- Live Status Regions -->
+  <div id="live-status" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+  <div id="toast-container" class="toast-container" aria-hidden="true"></div>
+
+  <!-- Site Header -->
+  <header class="site-header" id="site-header">
+    <!-- Top Utility Bar (Freshbazar Brand, Search, Wishlist, Cart Trigger) -->
+    <div class="header-top">
+      <div class="container header-top-inner">
+        <a href="#shop" class="brand-logo" data-route="shop" aria-label="Freshbazar Home">
+          <svg class="brand-icon" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+            <path d="M16 28V14" stroke="#08880C" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+            <path d="M16 16C16 9.5 21.5 5 28 5.5C27.5 12 22.5 17 16 16Z" fill="#00B207"/>
+            <path d="M16 18C16 12 10.8 7.5 4.5 8C5 14.5 9.8 19 16 18Z" fill="#2C742F"/>
+            <path d="M16 16C19.5 12.2 23.2 9.8 27 6.8" stroke="#FFFFFF" stroke-width="1.2" stroke-linecap="round" opacity="0.65" fill="none"/>
+          </svg>
+          <span class="brand-wordmark">Freshbazar</span>
+        </a>
+
+        <search class="header-search">
+          <form id="search-form" class="search-form" role="search">
+            <label for="search-input" class="visually-hidden">Search fresh produce</label>
+            <span class="search-input-wrap">
+              <svg class="search-icon" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+                <circle cx="9" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/>
+                <path d="M13.5 13.5L17.5 17.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+              <input
+                id="search-input"
+                name="q"
+                type="search"
+                placeholder="Search"
+                autocomplete="off"
+                autocorrect="off"
+                autocapitalize="none"
+                spellcheck="false"
+                enterkeyhint="search"
+              >
+            </span>
+            <button type="submit" class="btn-search">Search</button>
+          </form>
+        </search>
+
+        <div class="header-actions">
+          <button
+            type="button"
+            id="wishlist-trigger"
+            class="icon-action-btn"
+            aria-label="Open wishlist"
+            aria-haspopup="dialog"
+          >
+            <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
+              <path d="M12 20.4l-1.35-1.23C5.4 14.4 2 11.32 2 7.5 2 4.42 4.42 2 7.5 2c1.74 0 3.41.81 4.5 2.09C13.09 2.81 14.76 2 16.5 2 19.58 2 22 4.42 22 7.5c0 3.82-3.4 6.9-8.65 11.68L12 20.4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+            </svg>
+            <span id="header-wishlist-badge" class="action-badge" hidden>0</span>
+          </button>
+
+          <span class="action-divider" aria-hidden="true"></span>
+
+          <button
+            type="button"
+            id="cart-drawer-open"
+            class="cart-trigger-btn"
+            aria-expanded="false"
+            aria-controls="cart-drawer"
+            aria-label="Open shopping cart drawer, 2 items, $26.00"
+          >
+            <span class="cart-icon-wrap">
+              <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
+                <path d="M6 8h12l1.2 12H4.8L6 8Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+                <path d="M9 8V6a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+              </svg>
+              <span id="header-cart-badge" class="cart-badge">2</span>
+            </span>
+            <span class="cart-trigger-meta">
+              <span class="cart-trigger-label">Shopping cart:</span>
+              <strong id="header-cart-total" class="cart-trigger-total">$26.00</strong>
+            </span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Charcoal Primary Navigation Bar -->
+    <div class="nav-bar">
+      <div class="container nav-bar-inner">
+        <nav class="site-nav" aria-label="Primary">
+          <button
+            class="menu-button"
+            type="button"
+            popovertarget="site-menu"
+            popovertargetaction="toggle"
+            aria-controls="site-menu"
+          >
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+              <path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <span>Menu</span>
+          </button>
+
+          <ul id="site-menu" class="site-menu" popover="auto">
+            <li class="nav-item">
+              <a href="#shop" class="nav-link" data-route="shop" aria-current="page">
+                Home
+                <svg class="nav-chevron" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true">
+                  <path d="M2.5 4.5L6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+            </li>
+            <li class="nav-item nav-dropdown">
+              <button
+                class="nav-link dropdown-trigger"
+                type="button"
+                aria-expanded="false"
+                aria-controls="shop-submenu"
+                popovertarget="shop-submenu"
+              >
+                Shop
+                <svg class="nav-chevron" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true">
+                  <path d="M2.5 4.5L6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+              <ul id="shop-submenu" class="dropdown-list">
+                <li><button type="button" class="submenu-item" data-category="all">All Fresh Produce</button></li>
+                <li><button type="button" class="submenu-item" data-category="fruits">Fresh Fruits</button></li>
+                <li><button type="button" class="submenu-item" data-category="greens">Leafy Greens</button></li>
+                <li><button type="button" class="submenu-item" data-category="vegetables">Farm Vegetables</button></li>
+                <li><button type="button" class="submenu-item" data-category="sale">Seasonal Sale</button></li>
+              </ul>
+            </li>
+            <li class="nav-item nav-dropdown">
+              <button
+                class="nav-link dropdown-trigger"
+                type="button"
+                aria-expanded="false"
+                aria-controls="pages-submenu"
+                popovertarget="pages-submenu"
+              >
+                Pages
+                <svg class="nav-chevron" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true">
+                  <path d="M2.5 4.5L6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+              <ul id="pages-submenu" class="dropdown-list">
+                <li><a href="#shop" class="submenu-item" data-route="shop">Shop Catalog</a></li>
+                <li><a href="#product/green-apple" class="submenu-item" data-route="product" data-product-id="green-apple">Product Detail Flow</a></li>
+                <li><a href="#cart" class="submenu-item" data-route="cart">Full Shopping Cart</a></li>
+                <li><button type="button" class="submenu-item" id="nav-checkout-link">Express Checkout</button></li>
+              </ul>
+            </li>
+            <li class="nav-item">
+              <a href="#blog" class="nav-link" data-route="blog">
+                Blog
+                <svg class="nav-chevron" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true">
+                  <path d="M2.5 4.5L6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="#about" class="nav-link" data-route="about">About Us</a>
+            </li>
+            <li class="nav-item">
+              <a href="#contact" class="nav-link" data-route="contact">Contact Us</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main id="main-content" class="main-content" tabindex="-1">
+
+    <!-- ==================== VIEW 1: SHOP GRID ==================== -->
+    <section id="view-shop" class="view view-shop" aria-labelledby="shop-heading">
+      <div class="container">
+        <div class="section-heading-block">
+          <h1 id="shop-heading" class="section-title" tabindex="-1">Fresh Products</h1>
+          <div class="heading-accent" aria-hidden="true">
+            <span class="accent-wing"></span>
+            <span class="accent-core"></span>
+            <span class="accent-wing"></span>
+          </div>
+        </div>
+
+        <!-- Shop Flow Toolbar (Column density toggle + Filter + Sort from Image 1) -->
+        <div class="shop-toolbar">
+          <div class="shop-status">
+            <p id="shop-result-summary" class="result-summary">Showing 9 fresh products</p>
+            <button type="button" id="reset-filters-inline" class="inline-reset-btn" hidden>Clear filters</button>
+          </div>
+
+          <div class="shop-controls">
+            <div class="view-density-group" role="group" aria-label="Grid columns">
+              <button type="button" class="density-btn" data-cols="2" aria-pressed="false" aria-label="2 columns view">
+                <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true">
+                  <rect x="1.5" y="2" width="5.5" height="5.5" rx="1"/>
+                  <rect x="9" y="2" width="5.5" height="5.5" rx="1"/>
+                  <rect x="1.5" y="9" width="5.5" height="5.5" rx="1"/>
+                  <rect x="9" y="9" width="5.5" height="5.5" rx="1"/>
+                </svg>
+              </button>
+              <button type="button" class="density-btn" data-cols="3" aria-pressed="true" aria-label="3 columns view">
+                <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true">
+                  <rect x="1" y="2" width="3.8" height="5.5" rx="0.8"/>
+                  <rect x="6.1" y="2" width="3.8" height="5.5" rx="0.8"/>
+                  <rect x="11.2" y="2" width="3.8" height="5.5" rx="0.8"/>
+                  <rect x="1" y="9" width="3.8" height="5.5" rx="0.8"/>
+                  <rect x="6.1" y="9" width="3.8" height="5.5" rx="0.8"/>
+                  <rect x="11.2" y="9" width="3.8" height="5.5" rx="0.8"/>
+                </svg>
+              </button>
+              <button type="button" class="density-btn" data-cols="4" aria-pressed="false" aria-label="4 columns view">
+                <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true">
+                  <rect x="0.8" y="2" width="2.8" height="5.5" rx="0.6"/>
+                  <rect x="4.6" y="2" width="2.8" height="5.5" rx="0.6"/>
+                  <rect x="8.4" y="2" width="2.8" height="5.5" rx="0.6"/>
+                  <rect x="12.2" y="2" width="2.8" height="5.5" rx="0.6"/>
+                  <rect x="0.8" y="9" width="2.8" height="5.5" rx="0.6"/>
+                  <rect x="4.6" y="9" width="2.8" height="5.5" rx="0.6"/>
+                  <rect x="8.4" y="9" width="2.8" height="5.5" rx="0.6"/>
+                  <rect x="12.2" y="9" width="2.8" height="5.5" rx="0.6"/>
+                </svg>
+              </button>
+            </div>
+
+            <button
+              type="button"
+              id="filter-toggle-btn"
+              class="filter-toggle-btn"
+              aria-expanded="false"
+              aria-controls="shop-filter-panel"
+            >
+              <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+                <path d="M3 5h14M6 10h8M8.5 15h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+              <span>Filter</span>
+            </button>
+
+            <div class="sort-control">
+              <label for="sort-select" class="visually-hidden">Sort products</label>
+              <select id="sort-select" class="sort-select">
+                <option value="featured">Sort: Featured</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="rating-desc">Top Rated</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Expandable Filter Panel -->
+        <div id="shop-filter-panel" class="shop-filter-panel" hidden>
+          <div class="filter-panel-inner">
+            <div class="filter-group" role="group" aria-label="Category filter">
+              <span class="filter-label">Category</span>
+              <div class="filter-pills">
+                <button type="button" class="filter-pill is-active" data-filter-category="all" aria-pressed="true">All</button>
+                <button type="button" class="filter-pill" data-filter-category="fruits" aria-pressed="false">Fruits</button>
+                <button type="button" class="filter-pill" data-filter-category="greens" aria-pressed="false">Leafy Greens</button>
+                <button type="button" class="filter-pill" data-filter-category="vegetables" aria-pressed="false">Vegetables</button>
+                <button type="button" class="filter-pill" data-filter-category="sale" aria-pressed="false">On Sale</button>
+              </div>
+            </div>
+
+            <div class="filter-group">
+              <label for="price-range" class="filter-label">
+                Max Price: <strong id="price-range-value">$20.00</strong>
+              </label>
+              <input id="price-range" type="range" min="10" max="20" step="1" value="20" class="price-slider">
+            </div>
+
+            <div class="filter-group filter-checkbox-group">
+              <input id="organic-only" type="checkbox" class="styled-checkbox">
+              <label for="organic-only">Harvested Today</label>
+            </div>
+
+            <button type="button" id="filter-reset-btn" class="btn-outline-sm">Reset All</button>
+          </div>
+        </div>
+
+        <!-- Product Grid -->
+        <ul id="product-grid" class="product-grid" data-cols="3"></ul>
+
+        <div id="empty-search-state" class="empty-state" hidden>
+          <h2>No matching produce found</h2>
+          <p>Try adjusting your search keywords or resetting the category filter.</p>
+          <button type="button" id="empty-reset-btn" class="btn-primary-pill">Show All Fresh Products</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: PRODUCT DETAIL ==================== -->
+    <section id="view-product" class="view view-product" aria-labelledby="detail-title" hidden>
+      <div class="container">
+        <!-- Image 1 Sub-navigation Bar -->
+        <div class="flow-subbar">
+          <button type="button" id="detail-back-btn" class="back-link-btn">
+            <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+              <path d="M12.5 5L7.5 10l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Back to Shop</span>
+          </button>
+
+          <div class="subbar-actions">
+            <button type="button" id="detail-share-btn" class="subbar-btn">
+              <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+                <circle cx="15" cy="4.5" r="2.2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                <circle cx="5" cy="10" r="2.2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                <circle cx="15" cy="15.5" r="2.2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M7 9l6-3.5M7 11l6 3.5" stroke="currentColor" stroke-width="1.5"/>
+              </svg>
+              <span>Share This</span>
+            </button>
+            <button type="button" id="detail-expand-btn" class="subbar-icon-btn" aria-label="Expand product image">
+              <svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true">
+                <path d="M3 8V3h5M17 8V3h-5M3 12v5h5M17 12v5h-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <button type="button" id="detail-cart-shortcut" class="subbar-btn">
+              <span>Cart (<span id="detail-cart-count">2</span>)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Product Detail Showcase (Image 1 layout in Freshbazar palette) -->
+        <div class="product-detail-grid">
+          <div class="detail-gallery">
+            <div class="detail-thumbs" id="detail-thumbs" role="group" aria-label="Product views"></div>
+            <div class="detail-stage">
+              <span id="detail-sale-badge" class="product-badge sale-badge" hidden>Sale 20%</span>
+              <img id="detail-main-img" src="" alt="" width="560" height="560">
+              <div id="detail-video-overlay" class="farm-clip-banner" hidden>
+                <span class="farm-clip-dot" aria-hidden="true"></span>
+                <span>Fresh Harvest Inspection — Picked &amp; Cold-Packed Within 24 Hours</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="detail-info">
+            <div class="detail-meta-top">
+              <span id="detail-category-badge" class="detail-category">Organic Produce</span>
+              <span class="stock-pill">In Stock</span>
+            </div>
+
+            <h1 id="detail-title" class="detail-title" tabindex="-1">Green Apple</h1>
+
+            <div class="detail-rating-row">
+              <div id="detail-stars" class="star-rating" aria-label="4.8 out of 5 stars"></div>
+              <button type="button" id="detail-reviews-jump" class="reviews-jump-btn">(2 Reviews)</button>
+              <span class="sku-label" id="detail-sku">SKU: FB-101</span>
+            </div>
+
+            <p id="detail-summary" class="detail-summary"></p>
+
+            <div class="detail-price-row">
+              <strong id="detail-price" class="detail-price">$14.00</strong>
+              <del id="detail-compare-price" class="detail-compare-price" hidden>$18.00</del>
+              <span id="detail-unit-note" class="detail-unit-note">/ 1 kg</span>
+            </div>
+
+            <!-- Pack Weight Swatch Selector (Adapting Image 1 Swatch Picker to Produce) -->
+            <div class="variant-picker">
+              <span class="variant-label">Pack Weight: <strong id="detail-selected-weight">1 kg</strong></span>
+              <div id="detail-weight-options" class="weight-options" role="radiogroup" aria-label="Select pack weight"></div>
+            </div>
+
+            <div class="detail-purchase-row">
+              <div class="qty-stepper" aria-label="Quantity">
+                <button type="button" id="detail-qty-minus" class="qty-btn" aria-label="Decrease quantity">&minus;</button>
+                <input id="detail-qty-input" type="text" inputmode="numeric" value="1" aria-label="Quantity amount" readonly>
+                <button type="button" id="detail-qty-plus" class="qty-btn" aria-label="Increase quantity">+</button>
+              </div>
+
+              <button type="button" id="detail-add-to-cart" class="btn-primary-pill detail-add-btn">
+                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                  <path d="M6 8h12l1.2 12H4.8L6 8Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
+                  <path d="M9 8V6a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+                </svg>
+                <span>Add to Cart</span>
+              </button>
+
+              <button type="button" id="detail-wishlist-btn" class="detail-wishlist-btn" aria-pressed="false" aria-label="Save to wishlist">
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                  <path d="M12 20.4l-1.35-1.23C5.4 14.4 2 11.32 2 7.5 2 4.42 4.42 2 7.5 2c1.74 0 3.41.81 4.5 2.09C13.09 2.81 14.76 2 16.5 2 19.58 2 22 4.42 22 7.5c0 3.82-3.4 6.9-8.65 11.68L12 20.4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </div>
+
+            <ul class="detail-guarantees">
+              <li>100% Certified Organic Farm Harvest</li>
+              <li>Temperature-controlled cold-chain delivery</li>
+              <li>Easy replacement guarantee on fresh produce</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Centered Product Detail Tabs (Image 1 Tabs + Accessible ARIA pattern) -->
+        <div class="product-tabs-section">
+          <div class="tablist" role="tablist" aria-label="Product information">
+            <button type="button" role="tab" id="tab-desc" aria-selected="true" tabindex="0">Description</button>
+            <button type="button" role="tab" id="tab-info" aria-selected="false" tabindex="-1">Additional Information</button>
+            <button type="button" role="tab" id="tab-reviews" aria-selected="false" tabindex="-1">Reviews (<span id="tab-reviews-count">2</span>)</button>
+          </div>
+
+          <div id="panel-desc" class="tabpanel" role="tabpanel" aria-labelledby="tab-desc" tabindex="0">
+            <div class="tabpanel-inner" id="detail-description-body"></div>
+          </div>
+
+          <div id="panel-info" class="tabpanel" role="tabpanel" aria-labelledby="tab-info" hidden="until-found">
+            <div class="tabpanel-inner">
+              <dl id="detail-specs-list" class="specs-list"></dl>
+            </div>
+          </div>
+
+          <div id="panel-reviews" class="tabpanel" role="tabpanel" aria-labelledby="tab-reviews" hidden="until-found">
+            <div class="tabpanel-inner reviews-layout">
+              <div id="detail-reviews-list" class="reviews-list"></div>
+              <form id="review-form" class="review-form">
+                <h3>Write a Review</h3>
+                <div class="form-field">
+                  <label for="review-author">Your Name</label>
+                  <input id="review-author" name="author" type="text" required autocomplete="name" placeholder="e.g. Maya Patel">
+                </div>
+                <div class="form-field">
+                  <label for="review-rating">Rating</label>
+                  <select id="review-rating" name="rating">
+                    <option value="5">5 Stars — Exceptional freshness</option>
+                    <option value="4">4 Stars — Very fresh</option>
+                    <option value="3">3 Stars — Good</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label for="review-comment">Your Review</label>
+                  <textarea id="review-comment" name="comment" rows="3" required placeholder="Share quality, flavor, and delivery notes..."></textarea>
+                </div>
+                <button type="submit" class="btn-primary-pill">Submit Review</button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- Related Produce -->
+        <div class="related-section">
+          <h2 class="related-heading">You Might Also Like</h2>
+          <ul id="related-grid" class="product-grid related-grid" data-cols="3"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: FULL CART PAGE ==================== -->
+    <section id="view-cart" class="view view-cart" aria-labelledby="cart-page-title" hidden>
+      <div class="container">
+        <div class="flow-subbar">
+          <button type="button" id="cart-back-btn" class="back-link-btn">
+            <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+              <path d="M12.5 5L7.5 10l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Back to Shop</span>
+          </button>
+          <span class="subbar-crumb">Shop / Shopping Cart</span>
+        </div>
+
+        <h1 id="cart-page-title" class="cart-page-title" tabindex="-1">My Shopping Cart</h1>
+
+        <div id="cart-page-content" class="cart-page-grid">
+          <div class="cart-table-column">
+            <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="cart-table-caption">
+              <table class="cart-table">
+                <caption id="cart-table-caption" class="visually-hidden">Items currently in your shopping cart</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Product</th>
+                    <th scope="col">Price</th>
+                    <th scope="col">Quantity</th>
+                    <th scope="col">Subtotal</th>
+                    <th scope="col"><span class="visually-hidden">Remove</span></th>
+                  </tr>
+                </thead>
+                <tbody id="cart-table-body"></tbody>
+              </table>
+            </div>
+
+            <div class="cart-actions-bar">
+              <form id="coupon-form" class="coupon-form">
+                <label for="coupon-input" class="visually-hidden">Coupon Code</label>
+                <input
+                  id="coupon-input"
+                  name="coupon"
+                  type="text"
+                  placeholder="Coupon Code (try FRESH10)"
+                  autocorrect="off"
+                  autocapitalize="characters"
+                  spellcheck="false"
+                >
+                <button type="submit" class="btn-outline-pill">Apply Coupon</button>
+              </form>
+
+              <div class="cart-utility-buttons">
+                <button type="button" id="cart-continue-btn" class="btn-soft-pill">Return to Shop</button>
+                <button type="button" id="cart-clear-btn" class="btn-outline-pill">Clear Cart</button>
+              </div>
+            </div>
+            <p id="coupon-feedback" class="coupon-feedback" role="status" aria-live="polite"></p>
+          </div>
+
+          <aside class="cart-totals-card" aria-labelledby="cart-totals-heading">
+            <h2 id="cart-totals-heading">Cart Total</h2>
+            <dl class="totals-breakdown">
+              <div class="totals-row">
+                <dt>Subtotal:</dt>
+                <dd id="cart-page-subtotal">$26.00</dd>
+              </div>
+              <div id="cart-discount-row" class="totals-row discount-row" hidden>
+                <dt>Discount (<span id="cart-discount-code">FRESH10</span>):</dt>
+                <dd id="cart-discount-amount">-$2.60</dd>
+              </div>
+              <div class="totals-row shipping-row">
+                <dt>Shipping:</dt>
+                <dd>
+                  <fieldset class="shipping-fieldset">
+                    <legend class="visually-hidden">Shipping method</legend>
+                    <label class="shipping-option">
+                      <input type="radio" name="shipping" value="standard" checked>
+                      <span>Standard (Free)</span>
+                    </label>
+                    <label class="shipping-option">
+                      <input type="radio" name="shipping" value="express">
+                      <span>Express Same-Day ($8.00)</span>
+                    </label>
+                  </fieldset>
+                </dd>
+              </div>
+              <div class="totals-row totals-grand">
+                <dt>Total:</dt>
+                <dd id="cart-page-total">$26.00</dd>
+              </div>
+            </dl>
+
+            <button type="button" id="proceed-checkout-btn" class="btn-primary-pill btn-full">
+              Proceed to Checkout
+            </button>
+          </aside>
+        </div>
+
+        <div id="cart-empty-state" class="empty-state" hidden>
+          <h2>Your shopping cart is empty</h2>
+          <p>Browse our farm-fresh fruits, crisp greens, and seasonal vegetables to start your order.</p>
+          <button type="button" id="cart-empty-shop-btn" class="btn-primary-pill">Browse Fresh Products</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: INFO PAGES (ABOUT / BLOG / CONTACT) ==================== -->
+    <section id="view-info" class="view view-info" aria-labelledby="info-heading" hidden>
+      <div class="container">
+        <div class="flow-subbar">
+          <button type="button" id="info-back-btn" class="back-link-btn">
+            <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+              <path d="M12.5 5L7.5 10l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Back to Shop</span>
+          </button>
+        </div>
+        <div id="info-content" class="info-content"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== DARK FOOTER (From Image 1, Adapted to Freshbazar) ==================== -->
+  <footer class="site-footer" id="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <h2 class="footer-heading">Los Angeles</h2>
+        <p>748 Olivewood Market St.<br>Los Angeles, CA 90012<br>Daily: 7:00 AM &ndash; 9:00 PM</p>
+      </div>
+      <div class="footer-col">
+        <h2 class="footer-heading">San Francisco</h2>
+        <p>310 Pier Market Lane<br>San Francisco, CA 94111<br>Daily: 7:00 AM &ndash; 9:00 PM</p>
+      </div>
+      <div class="footer-col">
+        <h2 class="footer-heading">New York</h2>
+        <p>117 Orchard Harvest Ave<br>New York, NY 10014<br>Daily: 8:00 AM &ndash; 10:00 PM</p>
+      </div>
+      <div class="footer-col">
+        <h2 class="footer-heading">Follow Us</h2>
+        <ul class="footer-links">
+          <li><a href="#about" data-route="about">Our Organic Farms</a></li>
+          <li><a href="#blog" data-route="blog">Seasonal Harvest Guide</a></li>
+          <li><a href="#cart" data-route="cart">View Shopping Cart</a></li>
+          <li><a href="#contact" data-route="contact">Store Support</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>Freshbazar Organic Market &copy; 2026. Farm-fresh delivery every morning.</span>
+      <span>Use promo code <strong>FRESH10</strong> for 10% off your cart.</span>
+    </div>
+  </footer>
+
+  <!-- ==================== SLIDE-OVER CART DRAWER (Image 2 + Modern Web Guidance) ==================== -->
+  <dialog id="cart-drawer" class="Drawer" aria-labelledby="cart-drawer-title">
+    <div class="Drawer-scroller">
+      <div class="Drawer-spacer" aria-hidden="true"></div>
+      <aside class="Drawer-sheet">
+        <div class="drawer-header">
+          <h1 id="cart-drawer-title" class="drawer-title">Shopping Cart (<span id="drawer-count">2</span>)</h1>
+          <button type="button" id="cart-drawer-close" class="drawer-close-btn" aria-label="Close shopping cart" autofocus>
+            <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true">
+              <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+
+        <div id="drawer-items-region" class="drawer-items-region">
+          <ul id="drawer-items-list" class="drawer-items-list"></ul>
+          <p id="drawer-empty-msg" class="drawer-empty-msg" hidden>Your cart is currently empty. Add fresh produce to get started.</p>
+        </div>
+
+        <div class="drawer-footer">
+          <div class="drawer-summary-row">
+            <span id="drawer-summary-count">2 Product</span>
+            <strong id="drawer-summary-total">$26.00</strong>
+          </div>
+          <div class="drawer-cta-stack">
+            <button type="button" id="drawer-checkout-btn" class="btn-primary-pill btn-full">Checkout</button>
+            <button type="button" id="drawer-goto-cart-btn" class="btn-mint-pill btn-full">Go To Cart</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </dialog>
+
+  <!-- ==================== CHECKOUT MODAL DIALOG ==================== -->
+  <dialog id="checkout-dialog" class="modal-dialog" closedby="any" aria-labelledby="checkout-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h1 id="checkout-title">Express Checkout</h1>
+        <button type="button" id="checkout-close-btn" class="modal-close-btn" aria-label="Close checkout">
+          <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+            <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <form id="checkout-form" class="checkout-form">
+        <div class="form-row-2">
+          <div class="form-field">
+            <label for="co-name">Full Name</label>
+            <input id="co-name" name="name" type="text" required autocomplete="name" placeholder="Alex Rivera" autofocus>
+          </div>
+          <div class="form-field">
+            <label for="co-email">Email Address</label>
+            <input id="co-email" name="email" type="email" inputmode="email" required autocomplete="email" placeholder="alex@example.com">
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="co-address">Delivery Street Address</label>
+          <input id="co-address" name="address" type="text" required autocomplete="street-address" placeholder="748 Olivewood Market St, Apt 4B">
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-field">
+            <label for="co-phone">Phone Number</label>
+            <input id="co-phone" name="phone" type="tel" inputmode="tel" required autocomplete="tel" placeholder="(555) 234-5678">
+          </div>
+          <div class="form-field">
+            <label for="co-slot">Delivery Window</label>
+            <select id="co-slot" name="slot">
+              <option value="morning">Tomorrow Morning (7 AM &ndash; 10 AM)</option>
+              <option value="afternoon">Tomorrow Afternoon (12 PM &ndash; 3 PM)</option>
+              <option value="express">Same-Day Chilled Express</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="checkout-summary-box">
+          <div class="totals-row">
+            <span>Items in order:</span>
+            <strong id="co-item-count">2</strong>
+          </div>
+          <div class="totals-row totals-grand">
+            <span>Order Total:</span>
+            <strong id="co-order-total">$26.00</strong>
+          </div>
+        </div>
+
+        <button type="submit" id="co-submit-btn" class="btn-primary-pill btn-full">Place Order</button>
+      </form>
+
+      <div id="checkout-confirmation" class="checkout-confirmation" hidden>
+        <div class="confirm-badge" aria-hidden="true">&#10003;</div>
+        <h2>Order Confirmed!</h2>
+        <p id="confirm-message">Thank you! Your fresh organic harvest order is being packed.</p>
+        <button type="button" id="confirm-done-btn" class="btn-primary-pill">Continue Shopping</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ==================== WISHLIST MODAL DIALOG ==================== -->
+  <dialog id="wishlist-dialog" class="modal-dialog" closedby="any" aria-labelledby="wishlist-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h1 id="wishlist-title">Saved Produce Wishlist</h1>
+        <button type="button" id="wishlist-close-btn" class="modal-close-btn" aria-label="Close wishlist" autofocus>
+          <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+            <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+      <ul id="wishlist-items" class="wishlist-list"></ul>
+      <p id="wishlist-empty" class="wishlist-empty" hidden>No items saved yet. Click the heart icon on any fresh product to save it here.</p>
+    </div>
+  </dialog>
+
+  <!-- ==================== LIGHTBOX MODAL DIALOG ==================== -->
+  <dialog id="lightbox-dialog" class="modal-dialog lightbox-dialog" closedby="any" aria-labelledby="lightbox-title">
+    <div class="modal-card lightbox-card">
+      <div class="modal-header">
+        <h1 id="lightbox-title">Product View</h1>
+        <button type="button" id="lightbox-close-btn" class="modal-close-btn" aria-label="Close lightbox" autofocus>
+          <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+            <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+      <div class="lightbox-body">
+        <img id="lightbox-img" src="" alt="" width="640" height="640">
+      </div>
+    </div>
+  </dialog>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
